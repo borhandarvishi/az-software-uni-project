@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>فروشگاه آیفون نیکی</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirfont@v30.1.0/dist/font-face.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <style>
+      @font-face {
+        font-family: "Vazir";
+        src: url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirfont@v30.1.0/dist/Vazir.woff2")
+            format("woff2"),
+          url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirfont@v30.1.0/dist/Vazir.woff")
+            format("woff");
+        font-weight: normal;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Vazir";
+        src: url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirfont@v30.1.0/dist/Vazir-Bold.woff2")
+            format("woff2"),
+          url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirfont@v30.1.0/dist/Vazir-Bold.woff")
+            format("woff");
+        font-weight: bold;
+        font-style: normal;
+        font-display: swap;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-logo"></div>
+          <div>
+            <h1>فروشگاه آیفون نیکی</h1>
+            <p>انتخاب، مقایسه و خرید آیفون‌های سری ۱۵، ۱۶ و ۱۷</p>
+          </div>
+        </div>
+        <nav class="header-nav">
+          <button class="nav-btn" data-page="home">پیگیری</button>
+          <button class="nav-btn" data-page="products">محصولات</button>
+        </nav>
+      </header>
+
+      <main class="app-main">
+        <!-- صفحه Home: جستجوی سفارش -->
+        <div id="page-home" class="page active">
+          <div class="home-container">
+            <h2>پیگیری سفارش</h2>
+            <p class="home-subtitle">شماره موبایل خود را وارد کنید تا سفارش‌هایتان را مشاهده کنید</p>
+            
+            <div class="search-section">
+              <div class="search-input-wrapper">
+                <input
+                  id="track-phone-input"
+                  type="tel"
+                  placeholder="مثلاً: 09123456789"
+                  class="search-input"
+                />
+                <button id="track-order-btn" class="btn-primary">جستجو</button>
+              </div>
+            </div>
+
+            <div id="track-results" class="track-results"></div>
+          </div>
+        </div>
+
+        <!-- صفحه Products: اکسپلور محصولات -->
+        <div id="page-products" class="page">
+          <section class="products-panel">
+            <div class="panel-header">
+              <h2>لیست آیفون ها</h2>
+              <div class="filters">
+                <button class="chip chip-active" data-series="all">
+                  همه سری‌ها
+                </button>
+                <button class="chip" data-series="15">سری ۱۵</button>
+                <button class="chip" data-series="16">سری ۱۶</button>
+                <button class="chip" data-series="17">سری ۱۷</button>
+              </div>
+            </div>
+            <div id="product-list" class="product-grid"></div>
+            <div class="cart-summary-bar">
+              <div class="cart-summary-info">
+                <span id="header-cart-count">سبد خرید: ۰ محصول</span>
+                <span id="header-total">مجموع: ۰ دلار</span>
+              </div>
+              <button id="go-to-checkout-btn" class="btn-primary" disabled>
+                ادامه به صفحه پرداخت
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- صفحه Checkout: سبد خرید + فرم ثبت -->
+        <div id="page-checkout" class="page">
+          <section class="checkout-panel">
+            <div class="panel-header">
+              <h2>تکمیل سفارش</h2>
+              <button id="back-to-products-btn" class="btn-secondary">بازگشت به محصولات</button>
+            </div>
+
+            <div id="cart-empty" class="cart-empty">
+              سبد خرید شما خالی است.
+              <span>لطفاً به صفحه محصولات برگردید و آیفون‌های مورد نظر را اضافه کنید.</span>
+            </div>
+            <div id="cart-items" class="cart-items"></div>
+
+            <div class="discount-section">
+              <label for="discount-code">کد تخفیف</label>
+              <div class="discount-input-row">
+                <input
+                  id="discount-code"
+                  type="text"
+                  placeholder="مثلاً: nikky یا sianaky"
+                />
+                <button id="apply-discount-btn" class="btn-secondary">
+                  اعمال
+                </button>
+              </div>
+              <p class="discount-hint">
+                با وارد کردن کد <strong>nikky</strong> یا
+                <strong>sianaky</strong>، ۵٪ تخفیف روی مبلغ نهایی می‌گیرید.
+              </p>
+            </div>
+
+            <div class="summary-card">
+              <div class="summary-row">
+                <span>قیمت محصولات</span>
+                <span id="sum-subtotal">۰ دلار</span>
+              </div>
+              <div class="summary-row">
+                <span>مالیات (۱۰٪)</span>
+                <span id="sum-tax">۰ دلار</span>
+              </div>
+              <div class="summary-row">
+                <span>عوارض (۳٪)</span>
+                <span id="sum-duty">۰ دلار</span>
+              </div>
+              <div class="summary-row summary-row-muted">
+                <span>جمع با مالیات و عوارض</span>
+                <span id="sum-with-extras">۰ دلار</span>
+              </div>
+              <div class="summary-row summary-row-discount">
+                <span>تخفیف (۵٪)</span>
+                <span id="sum-discount">۰ دلار</span>
+              </div>
+              <div class="summary-row summary-row-total">
+                <span>مبلغ نهایی قابل پرداخت</span>
+                <span id="sum-total">۰ دلار</span>
+              </div>
+            </div>
+
+            <div class="order-section">
+              <h3>اطلاعات تماس</h3>
+              <div class="form-group">
+                <label for="first-name">نام</label>
+                <input
+                  id="first-name"
+                  type="text"
+                  placeholder="نام خود را وارد کنید"
+                />
+              </div>
+              <div class="form-group">
+                <label for="last-name">نام خانوادگی</label>
+                <input
+                  id="last-name"
+                  type="text"
+                  placeholder="نام خانوادگی خود را وارد کنید"
+                />
+              </div>
+              <div class="form-group">
+                <label for="phone-number">شماره موبایل</label>
+                <input
+                  id="phone-number"
+                  type="tel"
+                  placeholder="مثلاً: 09123456789"
+                />
+              </div>
+              <button id="submit-order-btn" class="btn-primary btn-submit">
+                ثبت سفارش
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="app-footer">
+        <span>ساخته شده برای پروژه نرم‌افزار - نیکی</span>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
